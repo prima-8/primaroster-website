@@ -62,7 +62,9 @@ function loadArticles() {
 
 function renderBlogCard(article, index) {
   const href = `/artikel/${encodeURIComponent(article.id)}/`;
-  return `<div class="product-card fade-in" style="transition-delay:${index * 0.05}s"><a href="${href}"><div class="product-img-wrapper"><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="lazy"></div><div class="product-info"><span class="category">${escapeHtml(article.date)}</span><h2 style="font-size:1.2rem">${escapeHtml(article.title)}</h2><p>${escapeHtml(article.excerpt)}</p><span class="btn btn-outline btn-sm" style="margin-top:10px">Baca Selengkapnya</span></div></a></div>`;
+  const loading = index === 0 ? 'eager' : 'lazy';
+  const priority = index === 0 ? 'high' : 'auto';
+  return `<div class="product-card fade-in" style="transition-delay:${index * 0.05}s"><a href="${href}"><div class="product-img-wrapper"><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="${loading}" decoding="async" fetchpriority="${priority}" width="1024" height="576"></div><div class="product-info"><span class="category">${escapeHtml(article.date)}</span><h2 style="font-size:1.2rem">${escapeHtml(article.title)}</h2><p>${escapeHtml(article.excerpt)}</p><span class="btn btn-outline btn-sm" style="margin-top:10px">Baca Selengkapnya</span></div></a></div>`;
 }
 
 function renderArticle(article, cssFile, mainBundle) {
@@ -117,7 +119,7 @@ function renderArticle(article, cssFile, mainBundle) {
 <nav class="navbar scrolled"><div class="container nav-container"><a href="/" class="logo">Prima Roster.</a><div class="menu-toggle" id="mobile-menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div><ul class="nav-links"><li><a href="/#beranda">Beranda</a></li><li><a href="/produk">Katalog</a></li><li><a href="/blog">Blog</a></li></ul><a href="https://wa.me/6281381267900" target="_blank" rel="noopener" class="btn btn-primary nav-btn">Hubungi Kami</a></div></nav>
 <main class="container fade-in">
 <div class="article-header"><div class="article-meta">Diterbitkan pada: <time datetime="${escapeHtml(article.date)}">${escapeHtml(article.date)}</time></div><h1>${escapeHtml(article.title)}</h1></div>
-<div class="article-featured-image"><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}"></div>
+<div class="article-featured-image"><img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="eager" decoding="async" fetchpriority="high" width="1024" height="576"></div>
 <div class="article-content">${articleContent}<p class="text-center mt-4"><a href="/blog" class="btn btn-outline">← Kembali ke Blog</a></p></div>
 </main>
 <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><h3>Prima Roster.</h3><p>Ventilasi + Desain dalam satu solusi.</p></div><div class="footer-links"><h4>Menu Cepat</h4><ul><li><a href="/">Beranda</a></li><li><a href="/produk">Katalog</a></li><li><a href="/blog">Blog</a></li></ul></div><div class="footer-contact"><h4>Hubungi Kami</h4><p>0813-8126-7900</p><p>info@primaroster.com</p><p>Jl. Lingkar Selatan Pemda Tigaraksa no. 8a. Kabupaten Tangerang</p></div></div><div class="footer-bottom"><p>&copy; 2026 Prima Roster. All rights reserved.</p></div></div></footer>
